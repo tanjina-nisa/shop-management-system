@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Manager — Point of Sale & Stock Management</title>
+  <meta name="description" content="Shop Manager: point of sale, inventory, customer dues, purchases, expenses and profit reports for shops in Bangladesh.">
+  <style>
+    :root {
+      --teal: #0e7490;
+      --teal-dark: #0b5563;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    header.topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--teal); color: #fff;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .topbar nav { display: flex; align-items: center; gap: 28px; }
+    .topbar nav a { color: var(--muted); font-weight: 500; }
+    .topbar nav a:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 8px;
+      font-weight: 600; font-size: 0.98rem; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: #fff; }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #ecfeff 0%, #f8fafc 60%, #ffffff 100%);
+      padding: 96px 0 88px;
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: #cffafe; color: var(--teal-dark); font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.12; margin: 0 0 20px; letter-spacing: -0.02em; max-width: 760px;
+    }
+    .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-note { margin-top: 22px; font-size: 0.9rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    section.alt { background: var(--bg); }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+    .section-head h2 { font-size: 2.2rem; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.05rem; }
+
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+    }
+    .feature {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px;
+    }
+    .feature .icon {
+      width: 44px; height: 44px; border-radius: 10px; background: #cffafe; color: var(--teal-dark);
+      display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 18px;
+    }
+    .feature h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px;
+      counter-reset: step;
+    }
+    .step { position: relative; padding-top: 8px; }
+    .step .num {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff;
+      display: grid; place-items: center; font-weight: 700; margin-bottom: 16px;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .ai-band {
+      background: linear-gradient(120deg, var(--teal-dark), var(--teal));
+      color: #fff; border-radius: 20px; padding: 56px 48px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+    }
+    .ai-band h2 { margin: 0 0 14px; font-size: 2rem; letter-spacing: -0.01em; }
+    .ai-band p { margin: 0 0 14px; opacity: 0.92; }
+    .ai-examples {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 14px; padding: 22px;
+    }
+    .ai-examples .q {
+      background: rgba(255,255,255,0.95); color: var(--ink); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 12px; font-size: 0.95rem;
+    }
+    .ai-examples .q:last-child { margin-bottom: 0; }
+    .ai-status { font-size: 0.9rem; opacity: 0.85; margin-top: 18px; }
+
+    .cta { text-align: center; padding: 96px 0; }
+    .cta h2 { font-size: 2.1rem; margin: 0 0 14px; }
+    .cta p { color: var(--muted); margin: 0 0 30px; font-size: 1.05rem; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 0.92rem;
+    }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--teal); }
+
+    @media (max-width: 760px) {
+      .topbar nav a.hide-mobile { display: none; }
+      .ai-band { grid-template-columns: 1fr; padding: 36px 26px; }
+      .hero { padding: 64px 0; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-mark">S</span>
+        Shop Manager
+      </a>
+      <nav>
+        <a class="hide-mobile" href="#features">Features</a>
+        <a class="hide-mobile" href="#how">How it works</a>
+        <a class="hide-mobile" href="#ai">AI search</a>
+        <a class="btn btn-primary" href="/app.html">Staff login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Retail &amp; shop management</span>
+        <h1>Run your shop from one fast, simple dashboard.</h1>
+        <p class="lead">
+          Ring up sales in seconds, keep stock accurate, track what customers owe you,
+          and see your real profit, with AI search across your shop data.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/app.html">Open staff portal</a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+        <p class="hero-note">Staff sign-in required. Owners and cashiers get separate access.</p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything a shop needs, from the counter to the accounts</h2>
+          <p>Built for busy counters: fast checkout, automatic stock updates and clear reports.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="icon">P</div>
+            <h3>Patient records</h3>
+            <p>Fast product search, SKU lookup and a cart that handles discounts, tax and card, cash or credit payments.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">D</div>
+            <h3>Doctor directory</h3>
+            <p>Stock goes down on every sale and up on every purchase. Get warnings before items run out.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">A</div>
+            <h3>Appointment scheduling</h3>
+            <p>Record customer credit with limits, take part-payments and keep a clear list of who owes what.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">S</div>
+            <h3>Live overview</h3>
+            <p>Purchases, supplier details and cost prices, so every sale shows its real gross profit.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">AI</div>
+            <h3>AI-powered search</h3>
+            <p>Ask in plain language, such as which products are low on stock or who has an unpaid balance.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">L</div>
+            <h3>Protected access</h3>
+            <p>Owner and cashier roles, a full audit trail of every change, and void and refund controls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Three simple steps from sign-in to a fully managed schedule.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Sign in</h3>
+            <p>The owner creates staff accounts with the right role.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Add your people</h3>
+            <p>Add products, suppliers and opening stock. Record purchases as stock arrives.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Manage and search</h3>
+            <p>Sell from the POS, take customer payments and check reports at the end of the day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai">
+      <div class="container">
+        <div class="ai-band">
+          <div>
+            <h2>Ask your shop a question</h2>
+            <p>
+              The AI search reads your product, customer and sales data and answers in plain language, with the matching records listed underneath.
+            </p>
+            <p>
+              If no AI key is configured, the system still searches by keyword, so it always works.
+            </p>
+            <a class="btn btn-ghost" style="border-color:#fff;color:#fff;background:transparent" href="/app.html#ai">Try AI search</a>
+            <div class="ai-status" id="ai-status"></div>
+          </div>
+          <div class="ai-examples">
+            <div class="q">Which products are low on stock?</div>
+            <div class="q">What did we sell today?</div>
+            <div class="q">Who has an unpaid balance at the shop?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to get started?</h2>
+        <p>Sign in to the staff portal and start selling.</p>
+        <a class="btn btn-primary" href="/app.html">Go to staff portal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Shop Manager</span>
+      <span>
+        <a href="https://github.com/tanjina-nisa/shop-management-system" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="/api/health" target="_blank" rel="noopener">System status</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="home.js"></script>
+</body>
+</html>

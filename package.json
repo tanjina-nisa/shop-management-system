@@ -1,0 +1,27 @@
+{
+  "name": "shop-management-system",
+  "version": "2.0.0",
+  "description": "Shop management system: point of sale, inventory, purchases, customers, dues, expenses, reports and staff roles (Node.js + Express)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "keywords": [
+    "pos",
+    "inventory",
+    "shop",
+    "retail",
+    "express",
+    "nodejs"
+  ],
+  "license": "UNLICENSED"
+}
