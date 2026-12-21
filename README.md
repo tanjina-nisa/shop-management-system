@@ -2,6 +2,13 @@
 
 A full-stack system for shops, grocery stores and small retailers. Owners and cashiers ring up sales, keep stock accurate, track customer credit and dues, record purchases and expenses, and see real profit in reports.
 
+## Live demo
+
+- **Vercel:** https://shop-management-system-navy.vercel.app
+- **Render:** https://shop-manager-b7l3.onrender.com
+
+Staff portal: `/app.html` (sign in with the owner account). Free hosting may take about 50 seconds to wake after inactivity on Render.
+
 ## Features
 
 | Area | What it does |
